@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김승연 이력서 · AI Builder</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, sans-serif;
+      font-size: 10.5pt;
+      color: #111;
+      background: #e8e8e8;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 24px auto;
+      padding: 16mm 18mm;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ── 헤더 ── */
+    .header { margin-bottom: 20px; }
+    .header h1 {
+      font-size: 26pt;
+      font-weight: 900;
+      color: #111;
+      letter-spacing: -0.8px;
+      margin-bottom: 6px;
+    }
+    .header-sub {
+      font-size: 11pt;
+      color: #2d3748;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .header-impact {
+      display: inline-block;
+      font-size: 9.5pt;
+      color: #111;
+      font-weight: 500;
+      padding: 4px 12px;
+      background: #f0fdf4;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .header-impact b { font-weight: 700; color: #047857; }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 9.5pt;
+      color: #4a5568;
+      border-top: 2px solid #111;
+      padding-top: 10px;
+    }
+    .header-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* ── 섹션 ── */
+    .section { margin-bottom: 20px; }
+    .section-title {
+      font-size: 10pt;
+      font-weight: 900;
+      color: #111;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #111;
+    }
+
+    /* ── 소개 ── */
+    .summary {
+      font-size: 10pt;
+      color: #2d3748;
+      line-height: 1.85;
+    }
+    .summary b { color: #111; font-weight: 700; }
+
+    /* ── 매칭 카드 ── */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 22px;
+      margin-top: 4px;
+    }
+    .match-item {
+      font-size: 9.5pt;
+      line-height: 1.7;
+      padding-left: 12px;
+      position: relative;
+      color: #2d3748;
+    }
+    .match-item::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #111;
+      font-weight: 700;
+    }
+    .match-item b { color: #111; font-weight: 700; }
+
+    /* ── 경력 ── */
+    .exp-item { margin-bottom: 14px; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+    .exp-company { font-weight: 700; font-size: 11.5pt; color: #111; }
+    .exp-period { font-size: 9pt; color: #6b7280; font-weight: 500; }
+    .exp-role {
+      font-size: 9.5pt;
+      color: #111;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    ul.bullets { list-style: none; padding-left: 0; }
+    ul.bullets li {
+      font-size: 9.5pt;
+      color: #2d3748;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 4px;
+      line-height: 1.7;
+    }
+    ul.bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: #111;
+    }
+    ul.bullets li b { color: #111; font-weight: 700; }
+    ul.bullets li.starred::before {
+      content: '★';
+      color: #047857;
+      font-size: 8.5pt;
+      top: 1px;
+    }
+    ul.bullets li.starred {
+      background: linear-gradient(to right, rgba(167,243,208,0.22), transparent 88%);
+      padding-top: 3px;
+      padding-bottom: 3px;
+      padding-left: 16px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+    }
+    ul.bullets li.starred b { color: #047857; }
+
+    .divider { border: none; border-top: 1px solid #eee; margin: 12px 0; }
+
+    /* ── 스킬 ── */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-tag {
+      background: #f3f4f6;
+      color: #111;
+      font-size: 9pt;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 4px;
+    }
+    .skill-tag.primary {
+      background: #111;
+      color: #fff;
+    }
+
+    /* ── 자격증·학력 ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 28px;
+    }
+    .item-title { font-weight: 600; font-size: 9.5pt; color: #111; line-height: 1.5; }
+    .item-sub { font-size: 9pt; color: #6b7280; margin-top: 2px; }
+
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <h1>김승연</h1>
+    <div class="header-sub">AI Builder · 백엔드 개발 5년 · 기술지원/자동화 5년</div>
+    <div class="header-meta">
+      <span>총 경력 10년 8개월</span>
+      <span>일본어 JLPT N1</span>
+    </div>
+  </div>
+
+  <!-- 소개 -->
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <div class="summary">
+      카페24에서 기술지원 영역의 비효율을 직접 발굴해 <b>LLM·n8n 기반 자동화 시스템을 단독 설계·구현·운영</b>했습니다.
+      AI 커넥터(1h→1min), 기술지원 문의 프로세스 풀자동화, 1일 내 인프라 마이그레이션 등은 모두 <b>누가 시켜서가 아니라 직접 발견하고 제안한 프로젝트</b>입니다.
+      풀스택 개발 5년 + 자동화 5년으로 LLM·API·인증을 코드 수준에서 다룰 수 있습니다.
+    </div>
+  </div>
+
+  <!-- 경력 -->
+  <div class="section">
+    <div class="section-title">Work Experience</div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">카페24</div>
+        <div class="exp-period">2021.04 – 현재 · 약 5년 2개월</div>
+      </div>
+      <div class="exp-role">플랫폼 기술지원팀 · 카페24 앱스토어 앱 개발사·연동 파트너사 기술지원 · AI/자동화 빌더 · 대형고객사 전담</div>
+      <ul class="bullets">
+        <li class="starred"><b>기술지원 문의 프로세스 풀자동화 (자가 발의·주도)</b> — 수동 업무 9건 전부 n8n·RAG·LLM 기반 E2E 파이프라인으로 자동화</li>
+        <li class="starred"><b>AI 커넥터 (단독 설계·구현)</b> — LLM 기반 문의 자동 분류·우선순위·배분, 배분 시간 1h → 1min</li>
+        <li class="starred"><b>인프라 위기 대응</b> — Slack API 장애 시 n8n 대체 시스템 동일일 구축·정상화</li>
+        <li><b>AI 도구·내부 툴 팀 확산</b> — Claude Code 커스텀 스킬 다수, 비개발자용 Slack 공지 툴 제작·팀 배포</li>
+        <li><b>가이드 고도화</b> — 개발자센터 가이드 개선 프로세스 정립, 단순 사용 문의 비율 30% → 13% 감소</li>
+        <li><b>대형고객사 전담 지원</b> — 아가방·김어준몰·농심 등 복잡한 오픈 구축 밀착 지원, 담당 고객 오픈 실패 0건</li>
+        <li><b>일본어 기술지원 전담</b> — 일본 앱 개발사·연동 파트너사 응대 (JLPT N1 활용)</li>
+      </ul>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">Accenture Japan (구 주식회사 IMJ, 도쿄)</div>
+        <div class="exp-period">2019.01 – 2020.11 · 약 1년 10개월</div>
+      </div>
+      <div class="exp-role">백엔드 &amp; 프론트엔드 개발자 · 팀리더</div>
+      <ul class="bullets">
+        <li>엔터테인먼트 아티스트 관리 시스템 (팀 7명) — IMJ에서 착수, Accenture 합병 후 완성. GCP, Node.js, MySQL</li>
+        <li>의료 서비스 사이트 리뉴얼 (팀 50명, 제작팀 리더) — PHP, Twig, Node.js, AWS</li>
+      </ul>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">주식회사 Ozvision (도쿄)</div>
+        <div class="exp-period">2017.01 – 2018.11 · 약 1년 11개월</div>
+      </div>
+      <div class="exp-role">프로젝트 리더 / 서브리더</div>
+      <ul class="bullets">
+        <li>가상화폐 &amp; 포인트 연계 시스템 (팀 6명, 프로젝트 리더) — PHP, Python, AWS DynamoDB, Jenkins</li>
+        <li>자사 서비스 운용·유저빌리티 개선·보안 강화 등 다수 프로젝트 담당</li>
+      </ul>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-company">젠켄혼샤 주식회사 (도쿄)</div>
+        <div class="exp-period">2015.04 – 2016.12 · 1년 9개월</div>
+      </div>
+      <div class="exp-role">백엔드 &amp; 프론트엔드 개발자 · 프로젝트 리더</div>
+      <ul class="bullets">
+        <li>라이터 모집 서비스 개발 (팀 6명, 리더) — 요건정의부터 릴리스까지 일본어 환경에서 주도, PHP CakePHP, MySQL</li>
+        <li>영어회화·코스메틱·채용 관리 등 다수 웹서비스 기능 개발 및 유지보수</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 스킬 -->
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <div class="skills-wrap">
+      <span class="skill-tag primary">n8n (프로덕션 운영)</span>
+      <span class="skill-tag primary">OpenAI API · Claude</span>
+      <span class="skill-tag primary">RAG · 프롬프트 엔지니어링</span>
+      <span class="skill-tag primary">Claude Code 커스텀 스킬</span>
+      <span class="skill-tag primary">Google Apps Script</span>
+      <span class="skill-tag">JavaScript / Node.js · Python</span>
+      <span class="skill-tag">PHP · MySQL · DynamoDB</span>
+      <span class="skill-tag">GCP · AWS</span>
+      <span class="skill-tag">REST API</span>
+      <span class="skill-tag">Jira · Confluence · Git</span>
+      <span class="skill-tag">일본어 JLPT N1</span>
+    </div>
+  </div>
+
+  <!-- 자격증 & 학력 -->
+  <div class="section">
+    <div class="section-title">Certifications &amp; Education</div>
+    <div class="two-col">
+      <div>
+        <div class="item-title">Salesforce Certified Marketing Cloud Consultant</div>
+        <div class="item-sub">2020.09</div>
+      </div>
+      <div>
+        <div class="item-title">Salesforce Certified Marketing Cloud Email Specialist</div>
+        <div class="item-sub">2020.08</div>
+      </div>
+      <div>
+        <div class="item-title">JLPT N1 (일본어능력시험 1급)</div>
+        <div class="item-sub">2014.08</div>
+      </div>
+      <div>
+        <div class="item-title">영진전문대학 · 컴퓨터정보계열 웹데이터베이스전공</div>
+        <div class="item-sub">2012.03 – 2015.02</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
